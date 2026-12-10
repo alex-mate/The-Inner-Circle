@@ -1,0 +1,9 @@
+<%- include("partials/head", { pageTitle: "Error " + status }) %>
+<%- include("partials/header") %>
+<main id="main-content" class="shell form-page">
+    <section class="form-panel error-page" aria-labelledby="form-title">
+        <p class="error-code"><%= status %></p><p class="eyebrow">THE INNER CIRCLE</p><h1 id="form-title"><%= heading %></h1><p><%= message %></p>
+        <a class="button" href="/">Return to conversations</a>
+    </section>
+</main>
+<%- include("partials/footer") %>

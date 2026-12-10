@@ -1,0 +1,13 @@
+<% if (feedback) { %>
+    <div class="notice notice--<%= feedback.type %>" role="<%= feedback.type === 'error' ? 'alert' : 'status' %>">
+        <span class="notice-symbol" aria-hidden="true"><%= feedback.type === 'success' ? '✓' : feedback.type === 'error' ? '!' : 'i' %></span>
+        <div><p class="notice-title"><%= feedback.type === 'success' ? 'Success' : feedback.type === 'error' ? 'Attention' : 'Notice' %></p><p><%= feedback.message %></p></div>
+    </div>
+<% } %>
+<% if (errors.length) { %>
+    <div class="notice notice--error" role="alert">
+        <span class="notice-symbol" aria-hidden="true">!</span>
+        <div><p class="notice-title">Please check the following</p>
+        <ul class="error-list"><% errors.forEach(error => { %><li><%= error %></li><% }); %></ul></div>
+    </div>
+<% } %>

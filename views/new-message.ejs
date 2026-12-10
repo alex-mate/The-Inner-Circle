@@ -1,0 +1,16 @@
+<%- include("partials/head", { pageTitle: "New message" }) %>
+<%- include("partials/header") %>
+<main id="main-content" class="shell form-page">
+    <a class="back-link" href="/">Back to conversations</a>
+    <section class="form-panel form-panel-wide" aria-labelledby="form-title">
+        <div class="form-heading"><img class="form-mark" src="/images/monogram.svg" alt="" width="60" height="60"><p class="eyebrow">THE CLUB JOURNAL</p><h1 id="form-title">Share Your Thoughts</h1><p>Everyone can read your words. Only members can discover who wrote them.</p></div>
+        <%- include("partials/error") %>
+        <form action="/messages/new" method="POST" class="form-stack">
+            <div class="field"><label for="title">Title</label><input id="title" name="title" type="text" maxlength="150" placeholder="Give your story a title" value="<%= values.title || '' %>" required></div>
+            <div class="field"><label for="content">Your message</label><textarea id="content" name="content" rows="7" maxlength="2000" aria-describedby="content-hint" placeholder="What's on your mind?" required><%= values.content || '' %></textarea><small id="content-hint">Up to 2,000 characters.</small></div>
+            <button class="button button-full" type="submit">Publish message</button>
+        </form>
+        <p class="form-footnote"><a href="/">Cancel and return to conversations</a></p>
+    </section>
+</main>
+<%- include("partials/footer") %>

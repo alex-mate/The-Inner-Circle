@@ -1,0 +1,15 @@
+<%- include("partials/head", { pageTitle: "Administrator access" }) %>
+<%- include("partials/header") %>
+<main id="main-content" class="shell form-page">
+    <a class="back-link" href="/">Back to conversations</a>
+    <section class="form-panel" aria-labelledby="form-title">
+        <div class="form-heading"><img class="form-mark" src="/images/monogram.svg" alt="" width="60" height="60"><p class="eyebrow">THE INNERMOST CIRCLE</p><h1 id="form-title">Restricted Access</h1><p>With greater access comes greater responsibility.</p></div>
+        <%- include("partials/error") %>
+        <form action="/join-admin" method="POST" class="form-stack">
+            <div class="field"><label for="password">Administrator passcode</label><input id="password" name="password" type="password" autocomplete="off" required></div>
+            <button class="button button-full" type="submit">Unlock administrator access</button>
+        </form>
+        <p class="form-footnote">Administrator access includes the ability to remove messages.</p>
+    </section>
+</main>
+<%- include("partials/footer") %>

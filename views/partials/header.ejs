@@ -1,0 +1,20 @@
+<header class="site-header">
+    <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="The Inner Circle home">
+            <img src="/images/monogram.svg" width="48" height="48" alt="">
+            <span class="brand-wordmark">THE INNER CIRCLE<small>PRIVATE MEMBERS CLUB</small></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <a class="nav-link" href="/">Conversations</a>
+            <% if (user) { %>
+                <% if (!user.is_member) { %><a class="nav-link" href="/join-club">Join the Circle</a><% } %>
+                <% if (user.is_member && !user.is_admin) { %><a class="nav-link" href="/join-admin">Admin access</a><% } %>
+                <a class="button button-small" href="/messages/new">New message</a>
+                <form action="/log-out" method="POST" class="inline-form"><button class="nav-link nav-button" type="submit">Log out</button></form>
+            <% } else { %>
+                <a class="nav-link" href="/log-in">Log in</a>
+                <a class="button button-small" href="/sign-up">Sign up</a>
+            <% } %>
+        </nav>
+    </div>
+</header>

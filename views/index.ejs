@@ -1,0 +1,55 @@
+<%- include("partials/head", { pageTitle: "Conversations" }) %>
+<%- include("partials/header") %>
+<main id="main-content" class="shell home-main">
+    <div class="home-feedback"><%- include("partials/error") %></div>
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE PRIVATE CLUB <span class="eyebrow-line"></span></p>
+            <div class="hero-seal" aria-hidden="true"><span>IC</span></div>
+            <h1 id="hero-title">Some stories<br><em>stay within the circle.</em></h1>
+            <p class="hero-description">Everyone can read. Only members know who's speaking.</p>
+            <% if (!user) { %>
+                <div class="hero-actions"><a class="button" href="/sign-up">Enter the Circle</a><a class="button button-outline" href="/log-in">Log in</a></div>
+            <% } else { %>
+                <p class="welcome">Welcome back, <%= user.first_name %>.</p>
+                <div class="hero-actions"><a class="button" href="/messages/new">Share your thoughts</a>
+                    <% if (!user.is_member) { %><a class="button button-outline" href="/join-club">Unlock membership</a><% } %>
+                </div>
+            <% } %>
+        </div>
+        <span class="hero-corner corner-top" aria-hidden="true"></span><span class="hero-corner corner-bottom" aria-hidden="true"></span>
+    </section>
+    <section class="conversations" aria-labelledby="conversation-title">
+        <div class="section-head">
+            <div><p class="eyebrow eyebrow-left">THE CLUB JOURNAL</p><h2 id="conversation-title">The Conversations</h2></div>
+            <div class="access-label"><span class="status-dot"></span><%= !user ? 'Public view' : user.is_member && user.is_admin ? 'Administrator' : user.is_member ? 'Member access' : 'Registered user' %></div>
+        </div>
+        <div class="conversation-intro"><p><%= user && user.is_member ? 'A closer look at the voices within the Circle.' : 'The stories are open to all. Their authors remain within the Circle.' %></p><span><%= messages.length %> <%= messages.length === 1 ? 'entry' : 'entries' %></span></div>
+        <% if (!messages.length) { %>
+            <div class="empty-state"><span class="empty-mark" aria-hidden="true">✦</span><h3>Silence, for now.</h3><p>No conversations have been shared yet. Every story begins somewhere.</p>
+            <a class="button button-outline" href="<%= user ? '/messages/new' : '/sign-up' %>"><%= user ? 'Write the first message' : 'Become an insider' %></a></div>
+        <% } else { %>
+            <div class="message-grid">
+                <% messages.forEach(message => { %>
+                    <article class="message-card">
+                        <div class="message-meta">
+                            <% if (user && user.is_member) { %>
+                                <span class="avatar" aria-hidden="true"><%= (message.first_name || '').charAt(0).toUpperCase() %><%= (message.last_name || '').charAt(0).toUpperCase() %></span>
+                                <div class="author"><strong><%= message.first_name %> <%= message.last_name %></strong><time datetime="<%= new Date(message.created_at).toISOString() %>"><%= new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }).format(new Date(message.created_at)) %> UK</time></div>
+                            <% } else { %>
+                                <span class="avatar" aria-hidden="true">?</span><div class="author"><strong>Anonymous</strong><span>Identity hidden</span></div>
+                            <% } %>
+                            <span class="entry-mark" aria-hidden="true">✧</span>
+                        </div>
+                        <h3><%= message.title %></h3>
+                        <p class="message-content"><%= message.content %></p>
+                        <% if (user && user.is_member && user.is_admin) { %>
+                            <div class="message-footer"><form method="POST" action="/messages/<%= message.id %>/delete"><button class="danger-button" type="submit">Delete message</button></form></div>
+                        <% } %>
+                    </article>
+                <% }); %>
+            </div>
+        <% } %>
+    </section>
+</main>
+<%- include("partials/footer") %>
