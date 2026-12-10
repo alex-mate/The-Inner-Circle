@@ -8,7 +8,7 @@ Anyone can read the conversations, but only authenticated users can publish mess
 
 ## Live demo
 
-Deployment pending.
+  [LIVE DEMO][https://the-inner-circle-fzz3.onrender.com/]
 
 ## Features
 
